@@ -4,8 +4,8 @@
   "description": "Construindo liberdade financeira juntos",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#040B16",
-  "theme_color": "#040B16",
+  "background_color": "#f3f6f5",
+  "theme_color": "#f3f6f5",
   "orientation": "portrait-primary",
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
