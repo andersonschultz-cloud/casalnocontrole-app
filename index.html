@@ -512,7 +512,7 @@ body:not(.is-authenticated) #app{display:none!important}
 })();
 </script>
 
-</head>
+<link rel="stylesheet" href="t501.css"></head>
 <body data-theme="light">
 <!-- ══════════════════════════════════════════════════
      AUTH SCREEN
@@ -609,6 +609,7 @@ body:not(.is-authenticated) #app{display:none!important}
         Acessos rápidos
       </div>
       <div class="quick-actions">
+        <button class="quick-card" onclick="navTo('t501')"><span class="quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 22V3h11v19M15 10h5v12M2 22h20M7 7h2m2 0h1m-5 4h2m2 0h1m-5 4h2m2 0h1M8 22v-4h3v4"/></svg></span><span><span class="quick-title">T501 - Reserva Motta</span><span class="quick-desc">Obra, compras e próximos pagamentos.</span></span></button>
         <button class="quick-card" type="button" onclick="navTo('cronicas')">
           <span class="quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-7h6v7"/></svg></span>
           <span><span class="quick-title">Crônicas</span><span class="quick-desc">Compare gastos mensais e anuais.</span></span>
@@ -777,6 +778,54 @@ body:not(.is-authenticated) #app{display:none!important}
     </div>
   </div>
 
+<section class="page" id="p-t501">
+ <div class="pair heading"><h2>T501 - Reserva Motta</h2><button class="new" id="tn">+ Gasto</button></div>
+ <div id="tmsg" role="status"></div>
+ <div id="tmain" hidden>
+  <div class="tabs501" id="tp"><button>Todos</button><button>Anderson</button><button>Luciana</button><button>Casal</button></div>
+  <label id="tsplit" hidden><input id="tshare" type="checkbox" checked> Incluir minha metade dos gastos do casal</label>
+  <div class="layout501">
+   <div>
+    <section class="hero" id="th"></section>
+    <button class="balance" id="tjump">Ver lançamentos e filtros <span>↓</span></button><section class="card" id="tplan"></section>
+    <details class="card" open><summary>Participação e destino</summary><div id="tparts"></div></details>
+   </div>
+   <section class="card">
+    <div class="pair" id="tstart"><h2>Lançamentos</h2><button id="trefresh" class="link501">Atualizar</button></div>
+    <input type="search" id="tq" placeholder="Buscar item, fornecedor ou data" aria-label="Buscar lançamento">
+    <div class="filters501">
+     <select id="tstatus" aria-label="Situação"><option value="">Todas as situações</option><option>Pago</option><option>Pendente</option></select>
+     <select id="tcat" aria-label="Destino"><option value="">Todos os destinos</option><option>Apartamento</option><option>Residência temporária</option></select>
+     <select id="tforma" aria-label="Forma de pagamento"></select>
+     <select id="torder" aria-label="Ordenar"><option>Mais recentes</option><option>Mais antigos</option><option>Maior valor</option></select>
+    </div>
+    <div class="pair"><small id="tcount"></small><button class="link501" id="tclear">Limpar filtros</button></div>
+    <div class="pair"><button class="link501" id="tcheck">Marcar todos</button><button class="link501" id="tuncheck">Desmarcar</button></div>
+    <small>Desmarcar retira o gasto só dos cálculos desta tela.</small>
+    <div id="tlist"></div>
+    <details id="tbin"><summary>Arquivados</summary><div id="tarch"></div></details>
+   </section>
+  </div>
+ </div>
+ <dialog id="td" aria-labelledby="tt">
+  <form id="tf">
+   <h2 id="tt"></h2>
+   <label>Descrição<input required maxlength="180" name="produto"></label>
+   <label>Fornecedor ou local<input required maxlength="150" name="local"></label>
+   <div class="filters501">
+    <label>Valor integral (R$)<input required inputmode="decimal" placeholder="0,00" name="v"></label>
+    <label>Responsável<select name="payer"><option>Anderson</option><option>Luciana</option><option selected>Casal</option></select></label>
+    <label>Situação<select name="status"><option>Pago</option><option>Pendente</option></select></label>
+    <label><span id="tdate"></span><input type="date" required name="date"></label>
+   </div>
+   <label>Destino<select name="cat"><option>Apartamento</option><option>Residência temporária</option></select></label>
+   <label>Pagamento<input name="forma" value="Pix" required maxlength="60" list="tmethods"></label>
+   <datalist id="tmethods"><option>Pix</option><option>Cartão</option><option>Cartão (SB)</option><option>Cartão (Nu)</option><option>Dinheiro</option><option>Boleto</option></datalist>
+   <small id="tprev"></small><p role="alert" id="terr"></p>
+   <div class="pair"><button type="button" id="tcancel" class="btn-secondary">Cancelar</button><button class="new" id="tsave">Salvar</button></div>
+  </form>
+ </dialog>
+</section>
 </div><!-- /shell -->
 
 <!-- BOTTOM NAV -->
@@ -797,6 +846,7 @@ body:not(.is-authenticated) #app{display:none!important}
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M3 8h18v12H3z M3 8V5l14-3v6 M21 12h-6v4h6"/></svg>
     <span>Patrimônio</span>
   </button>
+  <button class="nav-btn" id="nav-t501" onclick="navTo('t501')" aria-label="T501 - Reserva Motta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 22V3h11v19M15 10h5v12M2 22h20M7 7h2m2 0h1m-5 4h2m2 0h1m-5 4h2m2 0h1M8 22v-4h3v4"/></svg><span>T501</span></button>
 </nav>
 </div><!-- /app -->
 
@@ -1037,6 +1087,7 @@ function traduzErro(msg) {
 }
 
 async function doLogout() {
+  Motta.reset();
   if (supa) await supa.auth.signOut();
   session = null; household = null; usuarios = []; titular = null; parceiro = null;
   closeSettings();
@@ -1126,7 +1177,7 @@ async function saveSettings() {
 
 // ── NAVIGATION ────────────────────────────────────────────────────────
 function navTo(page) {
-  const allowed = ['dashboard','lancamentos','cronicas','patrimonio'];
+  const allowed = ['dashboard','lancamentos','cronicas','patrimonio','t501'];
   if (!allowed.includes(page)) page = 'dashboard';
   curPage = page;
   allowed.forEach(p => {
@@ -1138,6 +1189,7 @@ function navTo(page) {
   if (page === 'lancamentos') loadMonth();
   if (page === 'cronicas') buildCronicas();
   if (page === 'patrimonio') buildPatrimonio();
+  if(page==='t501') Motta.load();
   window.scrollTo({ top:0, behavior:'smooth' });
 }
 
@@ -1931,5 +1983,5 @@ if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').
 checkExistingSession();
 
 </script>
-</body>
+<script src="t501.js"></script></body>
 </html>

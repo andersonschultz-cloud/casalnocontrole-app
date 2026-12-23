@@ -1,8 +1,8 @@
 // Service Worker — cacheia apenas a casca estática do app (HTML/CSS/JS/ícones).
 // Os dados financeiros vêm sempre do Supabase pela rede, nunca do cache,
 // para garantir que o casal sempre veja a informação mais atual.
-const CACHE = 'casal-controle-v3-visual';
-const SHELL = ['./', './index.html', './config.js', './manifest.json', './icon.svg', './icon-192.png', './icon-512.png', './logoburn.png', './visual.css'];
+const CACHE = 'casal-controle-v4-t501';
+const SHELL = ['./', './index.html', './config.js', './manifest.json', './icon.svg', './icon-192.png', './icon-512.png', './logoburn.png', './visual.css','./t501.css','./t501.js'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
