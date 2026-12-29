@@ -14,7 +14,7 @@ const Motta=(()=>{
   excluded.clear(); person='Todos';el('share').checked=true;
   ['q','cat','forma','status'].forEach(k=>el(k).value='');el('order').selectedIndex=0;
  }
- function reset(){
+ function reset(){el('print').onclick=null;
   version++;busy=false;el('save').disabled=el('cancel').disabled=false;rows=[];visible=[];current=null;clear();dialog.close();form.reset();
   el('main').hidden=true;el('msg').textContent='';
   for(const k of ['list','arch','plan','parts','h','forma'])el(k).replaceChildren();
@@ -56,6 +56,7 @@ const Motta=(()=>{
    ['status','cat'].every(k=>!el(k).value||el(k).value===r[k])&&norm([r.produto,r.local,r.payer,r.forma,r.date,date(r.date),r.cat].join(' ')).includes(q))
    .map(r=>({...r,v:full(r,person)}));
   const selected=visible.filter(r=>!excluded.has(r.id)),pending=selected.filter(r=>r.status==='Pendente').sort((a,b)=>a.date.localeCompare(b.date));
+  el('print').onclick=()=>Particular.obra(selected,[person,split?'com metade do casal':'',...['cat','status','forma','q'].map(k=>el(k).value)].filter(Boolean).join(' · '));
   const total=sum(selected),due=sum(pending),paid=total-due;
   el('h').innerHTML=`<small>${person==='Todos'?'Total da seleção':person+(split?' · com rateio':individual?' · só individuais':' · valor integral')} · ${selected.length} itens</small>
   <div class="big">${money(total)}</div><div class="meter"><i style="flex:${paid}"></i><i style="flex:${due}"></i></div>

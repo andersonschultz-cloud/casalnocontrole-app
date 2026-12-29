@@ -512,7 +512,7 @@ body:not(.is-authenticated) #app{display:none!important}
 })();
 </script>
 
-<link rel="stylesheet" href="t501.css"></head>
+<link rel="stylesheet" href="t501.css"><link rel="stylesheet" href="pessoal.css"></head>
 <body data-theme="light">
 <!-- ══════════════════════════════════════════════════
      AUTH SCREEN
@@ -609,7 +609,7 @@ body:not(.is-authenticated) #app{display:none!important}
         Acessos rápidos
       </div>
       <div class="quick-actions">
-        <button class="quick-card" onclick="navTo('t501')"><span class="quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 22V3h11v19M15 10h5v12M2 22h20M7 7h2m2 0h1m-5 4h2m2 0h1m-5 4h2m2 0h1M8 22v-4h3v4"/></svg></span><span><span class="quick-title">T501 - Reserva Motta</span><span class="quick-desc">Obra, compras e próximos pagamentos.</span></span></button>
+        <button class="quick-card" onclick="navTo('t501')"><span class="quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 22V3h11v19M15 10h5v12M2 22h20M7 7h2m2 0h1m-5 4h2m2 0h1m-5 4h2m2 0h1M8 22v-4h3v4"/></svg></span><span><span class="quick-title">T501 - Reserva Motta</span><span class="quick-desc">Obra, compras e próximos pagamentos.</span></span></button><button class="quick-card" onclick="navTo('pessoal')"><span class="quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2"/></svg></span><span><span class="quick-title">Gastos pessoais</span><span class="quick-desc">Seu histórico e sua parte da casa.</span></span></button>
         <button class="quick-card" type="button" onclick="navTo('cronicas')">
           <span class="quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-7h6v7"/></svg></span>
           <span><span class="quick-title">Crônicas</span><span class="quick-desc">Compare gastos mensais e anuais.</span></span>
@@ -628,7 +628,7 @@ body:not(.is-authenticated) #app{display:none!important}
 
   <!-- ── PAGE: LANÇAMENTOS ── -->
   <div id="p-lancamentos" class="page">
-    <div id="import-banner-wrap"></div>
+    <button class="printer" id="jointPrint" disabled>Imprimir mês / PDF</button>
 
     <div class="month-nav">
       <button onclick="changeMonth(-1)" aria-label="Mês anterior">
@@ -781,7 +781,7 @@ body:not(.is-authenticated) #app{display:none!important}
 <section class="page" id="p-t501">
  <div class="pair heading"><h2>T501 - Reserva Motta</h2><button class="new" id="tn">+ Gasto</button></div>
  <div id="tmsg" role="status"></div>
- <div id="tmain" hidden>
+ <div id="tmain" hidden><button class="printer" id="tprint">Imprimir seleção / PDF</button>
   <div class="tabs501" id="tp"><button>Todos</button><button>Anderson</button><button>Luciana</button><button>Casal</button></div>
   <label id="tsplit" hidden><input id="tshare" type="checkbox" checked> Incluir minha metade dos gastos do casal</label>
   <div class="layout501">
@@ -826,6 +826,7 @@ body:not(.is-authenticated) #app{display:none!important}
   </form>
  </dialog>
 </section>
+<section class="page" id="p-pessoal"></section>
 </div><!-- /shell -->
 
 <!-- BOTTOM NAV -->
@@ -836,18 +837,18 @@ body:not(.is-authenticated) #app{display:none!important}
   </button>
   <button class="nav-btn" id="nav-lancamentos" onclick="navTo('lancamentos')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M5 3h14v18l-3-2-4 2-4-2-3 2z M9 8h6M9 13h6"/></svg>
-    <span>Lançamentos</span>
+    <span>Gastos</span>
   </button>
   <button class="nav-btn" id="nav-cronicas" onclick="navTo('cronicas')" aria-label="Crônicas">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-7h6v7"/></svg>
     <span>Crônicas</span>
   </button>
-  <button class="nav-btn" id="nav-patrimonio" onclick="navTo('patrimonio')">
+  <button class="nav-btn" id="nav-patrimonio" aria-label="Patrimônio" onclick="navTo('patrimonio')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M3 8h18v12H3z M3 8V5l14-3v6 M21 12h-6v4h6"/></svg>
-    <span>Patrimônio</span>
+    <span>Bens</span>
   </button>
   <button class="nav-btn" id="nav-t501" onclick="navTo('t501')" aria-label="T501 - Reserva Motta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 22V3h11v19M15 10h5v12M2 22h20M7 7h2m2 0h1m-5 4h2m2 0h1m-5 4h2m2 0h1M8 22v-4h3v4"/></svg><span>T501</span></button>
-</nav>
+<button class="nav-btn" id="nav-pessoal" onclick="navTo('pessoal')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2"/></svg><span>Pessoal</span></button></nav>
 </div><!-- /app -->
 
 <!-- SETTINGS MODAL -->
@@ -1087,7 +1088,7 @@ function traduzErro(msg) {
 }
 
 async function doLogout() {
-  Motta.reset();
+  Particular.lock(); Motta.reset();
   if (supa) await supa.auth.signOut();
   session = null; household = null; usuarios = []; titular = null; parceiro = null;
   closeSettings();
@@ -1177,9 +1178,11 @@ async function saveSettings() {
 
 // ── NAVIGATION ────────────────────────────────────────────────────────
 function navTo(page) {
-  const allowed = ['dashboard','lancamentos','cronicas','patrimonio','t501'];
+  const allowed = ['dashboard','lancamentos','cronicas','patrimonio','t501','pessoal'];
   if (!allowed.includes(page)) page = 'dashboard';
+  if(curPage==='pessoal') Particular.lock();
   curPage = page;
+  if(page==='pessoal') Particular.start();
   allowed.forEach(p => {
     const pageEl = $('p-'+p); const navEl = $('nav-'+p);
     if (pageEl) pageEl.classList.toggle('active', p===page);
@@ -1204,7 +1207,10 @@ function changeMonth(delta) {
   loadMonth();
 }
 
+let loadSequence=0;
 async function loadMonth() {
+  const seq=++loadSequence;
+  $('jointPrint').disabled=true;
   $('month-label').textContent = `${MONTHS_FULL[curMonthNum-1]} / ${curYear}`;
   if (!household) { renderMonthTables(); recalcMonth(); return; }
 
@@ -1217,6 +1223,10 @@ async function loadMonth() {
     supa.from('sicredi_black').select('*').eq('household_id', household.id).gte('data', start).lt('data', end).order('created_at')
   ]);
 
+  if(seq!==loadSequence)return;
+  if([expRes,schRes,sicRes].some(x=>x.error)) {toast('Falha ao carregar o mês. Tente novamente.',true); $('btn-save-month').disabled=true; return;}
+  $('jointPrint').disabled=false;
+  $('btn-save-month').disabled=false;
   expRows = (expRes.data || []).map(r => ({ id:r.id, descricao:r.descricao||'', categoria:r.categoria||'Apartamento', valor:Number(r.valor), responsavel_pagamento:r.responsavel_pagamento }));
   schRows = (schRes.data || []).map(r => ({ id:r.id, descricao:r.descricao||'', valor:Number(r.valor) }));
   sicRows = (sicRes.data || []).map(r => ({ id:r.id, descricao:r.descricao||'', valor:Number(r.valor) }));
@@ -1224,7 +1234,7 @@ async function loadMonth() {
   renderMonthTables();
   recalcMonth();
   updateMonthActions();
-  checkImportBanner();
+
 }
 
 function expRowHtml(item) {
@@ -1425,54 +1435,6 @@ async function saveMonth() {
   btn.disabled = false;
 }
 
-// ── IMPORT HISTORICAL SEED ───────────────────────────────────────────
-async function checkImportBanner() {
-  const wrap = $('import-banner-wrap');
-  wrap.innerHTML = '';
-  if (!household) return;
-  const { count } = await supa.from('historico_mensal').select('id', { count: 'exact', head: true }).eq('household_id', household.id);
-  if (count && count > 0) return;
-  wrap.innerHTML = `
-    <div class="import-banner">
-      <p>Detectamos dados históricos conhecidos (2022–2026). Quer importar agora?</p>
-      <button class="btn-import" onclick="importHistorico()">Importar</button>
-    </div>`;
-}
-
-async function importHistorico() {
-  if (!household || !titular || !parceiro) { toast('Aguarde o carregamento dos dados da casa', true); return; }
-  toast('Importando histórico…');
-  try {
-    const seed = APP_CONFIG.historicoSeed;
-    const histRows = [];
-    Object.keys(seed).forEach(ano => {
-      seed[ano].forEach((total, idx) => {
-        histRows.push({ household_id: household.id, ano: Number(ano), mes: idx+1, total });
-      });
-    });
-    if (histRows.length) await supa.from('historico_mensal').upsert(histRows, { onConflict: 'household_id,ano,mes' });
-
-    for (const m of APP_CONFIG.seed2026) {
-      const data = monthStart(2026, m.mes);
-      const expIns = m.ap.map(([descricao,valor,perfil]) => ({
-        household_id: household.id, data, categoria: 'Apartamento', descricao, valor,
-        responsavel_pagamento: perfil === 'titular' ? titular.id : parceiro.id
-      }));
-      const schIns = m.schultz.map(([descricao,valor]) => ({ household_id: household.id, data, descricao, valor }));
-      const sicIns = m.sicredi.map(([descricao,valor]) => ({ household_id: household.id, data, descricao, valor }));
-      if (expIns.length) await supa.from('despesas').insert(expIns);
-      if (schIns.length) await supa.from('schultz_bank').insert(schIns);
-      if (sicIns.length) await supa.from('sicredi_black').insert(sicIns);
-    }
-    toast('Histórico importado com sucesso ✓');
-    historyCache = null;
-    await loadMonth();
-  } catch (e) {
-    toast('Erro ao importar: ' + e.message, true);
-  }
-}
-
-// ════════════════════════════════════════════════════════════════════════
 // CRÔNICAS — HISTORICAL ANALYTICS
 // ════════════════════════════════════════════════════════════════════════
 
@@ -1983,5 +1945,5 @@ if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').
 checkExistingSession();
 
 </script>
-<script src="t501.js"></script></body>
+<script src="t501.js"></script><script src="pessoal.js"></script></body>
 </html>

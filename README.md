@@ -1,85 +1,37 @@
-# Casal no Controle
+# Casal no Controle V5
 
-Aplicação financeira do casal com lançamentos mensais, acerto automático, histórico em **Crônicas**, clonagem do mês anterior e acompanhamento de **Patrimônio Conjunto**. O frontend é estático, publicado no GitHub Pages, e os dados permanecem no Supabase com Row Level Security.
+Atualização para quem já usa a V4 com a T501 instalada. Os arquivos são estáticos e não precisam de compilação.
 
-## Atualização de uma instalação existente
+## Atualização
 
-Esta é a ordem segura para atualizar sem apagar os dados atuais:
+1. Guarde uma cópia do site e do banco. Confira se o histórico das Crônicas já consta no Supabase. Se tiver apenas o histórico embutido na V4, preserve essa cópia e confira as diferenças antes de publicar. Não reimporte lançamentos já existentes.
+2. Execute somente o arquivo separado V5-Pessoal.sql no SQL Editor do mesmo projeto. A consulta final deve retornar rls_ativa igual a true. O script cria public.pessoal_v5 e suas permissões. Pode ser reaplicado. Não execute os SQL antigos.
+3. Extraia o ZIP e envie os arquivos para a pasta publicada pelo Pages, com index.html na raiz dessa pasta. Mantenha o CNAME e configurações próprias do repositório, se existirem. Não publique backups, SQL de carga nem PDFs privados. A URL e chave pública correspondem à configuração da V4 recebida.
+4. Depois da publicação, feche e reabra o site ou PWA. Se necessário, recarregue uma segunda vez para ativar o novo cache. Confira Crônicas e T501 antes de cadastrar despesas.
+5. Em Pessoal, configurem os dois perfis juntos no primeiro acesso. Cada um cria a própria senha, guarda em local seguro e toca em Alterar foto. Faça um lançamento pequeno, bloqueie e entre novamente para conferir a sincronização. Depois exclua o teste.
 
-1. Faça um backup do projeto no GitHub e, por segurança, exporte as tabelas do Supabase.
-2. No **SQL Editor** do Supabase, execute somente:
-   `supabase/migration-v2-patrimonio-clonagem.sql`
-3. Execute `supabase/validacao.sql` e confira se `patrimonio_conjunto`, `meses_financeiros`, `iniciar_mes_vazio` e `clonar_mes_anterior` aparecem nos resultados.
-4. Substitua os arquivos do repositório pelos arquivos deste pacote.
-5. Aguarde a publicação do GitHub Pages e recarregue a aplicação. Em PWA, feche e abra novamente para o novo service worker assumir o controle.
-6. Confira os itens migrados da antiga área **Investir**. Como o cadastro antigo não informava a participação individual, esses itens são preservados com a divisão zerada e uma observação para revisão manual.
-7. A remoção física das tabelas antigas é opcional. Só depois de conferir tudo, avalie o arquivo `supabase/cleanup-opcional-metas-investimentos.sql`.
+## Como conferir o total
 
-**Não execute `supabase/schema.sql` em um banco que já contém dados.** Ele existe apenas para instalações novas.
+Os valores salvos do apartamento, Schultz Bank e Sicredi Black são somados como nas Crônicas. Quando não há lançamentos detalhados, usa-se o total histórico consolidado do mês, se houver. A divisão é feita em centavos. O centavo ímpar fica com o titular. Somam-se à metade apenas os gastos particulares da pessoa. O acerto entre vocês e a T501 permanecem separados. Salve alterações conjuntas antes de entrar em Pessoal. Use Atualizar valores se outra pessoa alterar o conjunto.
 
-## Instalação nova
+Se sua fatura inclui compras da casa já registradas, lance apenas o valor particular restante. Evite repetir a fatura e as compras que a compõem. O histórico permite escolher o mês para consultar, editar e imprimir. Os totais conjuntos são recalculados quando os dados da casa mudam.
 
-1. Crie um projeto no Supabase.
-2. No **SQL Editor**, execute `supabase/schema.sql` uma única vez.
-3. Em **Project Settings → API**, copie o Project URL e a chave pública `anon` para `config.js`.
-4. Publique todos os arquivos na raiz do repositório do GitHub Pages.
-5. No iPhone, abra no Safari e use **Compartilhar → Adicionar à Tela de Início**.
+## Impressão e PDF
 
-## Funcionalidades principais
+- Em Gastos, Imprimir mês usa os valores atuais da tela, inclusive edições sem salvar.
+- Em Pessoal, Particular inclui seus itens e o resumo da sua metade. Particular + conjunto também mostra o detalhamento da casa. Nenhum deles abre o histórico da outra pessoa.
+- Na T501, escolha Apartamento para excluir a residência temporária. Confira filtros, rateio e marcações antes de imprimir a seleção. Para ver o custo integral do apartamento, use Todos e marque todos os itens desse destino.
+- A impressora abre a janela nativa. Escolha uma impressora ou Salvar como PDF. No iPhone, abra a prévia de impressão, amplie com dois dedos e use Compartilhar e Salvar em Arquivos. Os arquivos exportados são legíveis sem senha.
 
-### Lançamentos
+## Privacidade
 
-- Tabela no desktop e cards reorganizados no celular, sem rolagem horizontal.
-- Descrição, categoria, responsável, valor e exclusão em cada despesa.
-- Opções para iniciar uma competência vazia ou clonar o mês anterior.
-- A clonagem é transacional, cria registros independentes e possui trava contra duplicidade.
-- Schultz Bank e Sicredi Black mantêm as regras originais do acerto.
+As fotos são visíveis aos dois usuários da casa. O histórico individual é cifrado por perfil com AES-GCM e chave derivada da senha por PBKDF2-SHA256 com 600 mil iterações. A chave fica em memória. Sem a senha não há recuperação pelo aplicativo. Use uma frase longa e exclusiva e evite salvar senhas em dispositivo compartilhado. O perfil bloqueia ao trocar de aba do app, sair, após cinco minutos de inatividade ou ao retornar de mais de um minuto em segundo plano. Toque em Bloquear antes de entregar o celular.
 
-### Patrimônio Conjunto
+O login compartilhado permite que qualquer pessoa com a conta inicialize um perfil ainda vazio e acesse as fotos e os blocos cifrados da casa. A proteção de leitura não impede adulteração ou perda de dados por quem controla a conta ou o código do site. Mantenha backups. Em conflito entre dispositivos, reabra o perfil antes de tentar novamente. O histórico inteiro do perfil é cifrado a cada gravação, com limite de 16 milhões de caracteres no bloco codificado.
 
-- Nome, categoria, valor total estimado, valor de cada pessoa, data e observações.
-- Percentuais calculados automaticamente a partir dos valores individuais.
-- Totais do casal e de cada pessoa.
-- Distribuição por categoria.
-- Criação, edição e exclusão.
+## Arquivos comparados à V4
 
-### Crônicas
-
-- Comparação mensal e anual.
-- O maior gasto de cada mês entre os anos aparece destacado em amarelo.
-- Tabelas transformadas em cards no iPhone para evitar rolagem lateral.
-
-### Tela inicial
-
-- Indicadores financeiros.
-- Gráfico dos últimos meses com painel integrado ao tema, sem fundo branco chapado.
-- Atalhos para Crônicas, Lançamentos e Patrimônio Conjunto.
-
-## Supabase e segurança dos dados
-
-- A URL e a chave pública existentes em `config.js` não foram alteradas.
-- Todas as novas estruturas são criadas por migração incremental.
-- `patrimonio_conjunto` e `meses_financeiros` possuem RLS por `household_id`.
-- O service worker nunca armazena respostas do Supabase em cache.
-- A query de limpeza é separada, opcional e contém travas para evitar exclusão de dados ainda não migrados.
-
-## Estrutura dos arquivos
-
-- `index.html`: interface, responsividade e lógica da aplicação.
-- `config.js`: conexão existente com o Supabase e dados de importação histórica.
-- `manifest.json`: configuração PWA.
-- `sw.js`: cache apenas da casca estática.
-- `supabase/schema.sql`: banco completo para instalação nova.
-- `supabase/migration-v2-patrimonio-clonagem.sql`: atualização segura do banco existente.
-- `supabase/cleanup-opcional-metas-investimentos.sql`: remoção opcional das estruturas antigas.
-- `supabase/validacao.sql`: consultas de conferência após a migração.
-- `ALTERACOES-V2.md`: resumo técnico e lista de arquivos modificados.
-- `RELATORIO-TESTES.md`: cenários validados e limitações dos testes.
-
-## Fórmula do acerto mensal preservada
-
-- Cota individual = total das despesas do apartamento ÷ 2.
-- Valor devido pelo parceiro = cota − despesas já pagas pelo parceiro.
-- Schultz Bank entra integralmente.
-- Sicredi Black entra pela metade.
-- Acerto = valor devido + Schultz Bank + metade do Sicredi Black.
+- Alterados — index.html, t501.js, sw.js, config.js e README.md. A configuração mantém URL e chave e remove a cópia pública de dados históricos e a interface de importação inicial. Isso não apaga o histórico de commits do Git.
+- Novos — pessoal.js, pessoal.css, Prompt-V5.md e Testes-V5.md. V5-Pessoal.sql é entregue separado.
+- Preservados — visual.css, t501.css, manifest.json, icon.svg, icon-192.png, icon-512.png e logoburn.png.
+- O pacote de publicação omite documentos antigos ALTERACOES-V2.md, LEIA-ME-V4.md, RELATORIO-TESTES.md e os SQL legados de supabase/. Não é necessário removê-los para o app funcionar.
